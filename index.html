@@ -1267,6 +1267,18 @@
         padding: 15px 24px;
       }
 
+      .contact-form .btn[disabled] {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .contact-error {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: #e7a674;
+      }
+
       .contact-sent {
         min-height: 360px;
         display: flex;
@@ -1451,6 +1463,9 @@
               formOrg: "Organisation",
               formMsg: "Votre projet en quelques mots",
               formBtn: "Prendre rendez-vous",
+              formSending: "Envoi en cours…",
+              formError: "Une erreur est survenue. Réessayez, ou écrivez-nous directement à contact@54partners.africa.",
+              formSubject: "Nouvelle demande de rendez-vous — 54partners.africa",
               phName: "Aïssatou Diallo",
               phEmail: "vous@organisation.com",
               phOrg: "Nom de l’organisation",
@@ -1582,6 +1597,9 @@
               formOrg: "Organisation",
               formMsg: "Tell us about your project",
               formBtn: "Book a meeting",
+              formSending: "Sending…",
+              formError: "Something went wrong. Please try again, or email us directly at contact@54partners.africa.",
+              formSubject: "New meeting request — 54partners.africa",
               phName: "Aïssatou Diallo",
               phEmail: "you@organisation.com",
               phOrg: "Organisation name",
@@ -1648,7 +1666,8 @@
         var state = {
           lang: "fr",
           page: "home",
-          sent: false,
+          contactStatus: "idle",
+          contactDraft: { name: "", email: "", org: "", message: "" },
           navOpen: false
         };
 
@@ -1659,6 +1678,12 @@
 
         function arrow() {
           return '<span class="btn-arrow">→</span>';
+        }
+
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
         }
 
         function eyebrow(label) {
@@ -1935,7 +1960,7 @@
             "</div>";
 
           var cardInner;
-          if (state.sent) {
+          if (state.contactStatus === "sent") {
             cardInner =
               '<div class="contact-sent">' +
                 '<span class="big54">54</span>' +
@@ -1943,14 +1968,21 @@
                 "<p>" + t.contact.sentText + "</p>" +
               "</div>";
           } else {
+            var sending = state.contactStatus === "sending";
+            var errorMsg = state.contactStatus === "error" ? '<p class="contact-error">' + t.contact.formError + "</p>" : "";
+            var draft = state.contactDraft;
             cardInner =
               "<h2>" + t.contact.formTitle + "</h2>" +
               '<form class="contact-form" id="contact-form" novalidate>' +
-                "<label>" + t.contact.formName + '<input type="text" name="name" placeholder="' + t.contact.phName + '" required></label>' +
-                "<label>" + t.contact.formEmail + '<input type="email" name="email" placeholder="' + t.contact.phEmail + '" required></label>' +
-                "<label>" + t.contact.formOrg + '<input type="text" name="org" placeholder="' + t.contact.phOrg + '"></label>' +
-                "<label>" + t.contact.formMsg + '<textarea rows="3" name="message" placeholder="' + t.contact.phMsg + '" required></textarea></label>' +
-                '<button class="btn btn-gold" type="submit">' + t.contact.formBtn + " " + arrow() + "</button>" +
+                '<input type="hidden" name="access_key" value="ba02fb8d-2eda-4d96-bc49-8285b36b3549">' +
+                '<input type="hidden" name="subject" value="' + t.contact.formSubject + '">' +
+                '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">' +
+                "<label>" + t.contact.formName + '<input type="text" name="name" placeholder="' + t.contact.phName + '" value="' + esc(draft.name) + '" required></label>' +
+                "<label>" + t.contact.formEmail + '<input type="email" name="email" placeholder="' + t.contact.phEmail + '" value="' + esc(draft.email) + '" required></label>' +
+                "<label>" + t.contact.formOrg + '<input type="text" name="org" placeholder="' + t.contact.phOrg + '" value="' + esc(draft.org) + '"></label>' +
+                "<label>" + t.contact.formMsg + '<textarea rows="3" name="message" placeholder="' + t.contact.phMsg + '" required>' + esc(draft.message) + "</textarea></label>" +
+                errorMsg +
+                '<button class="btn btn-gold" type="submit"' + (sending ? " disabled" : "") + ">" + (sending ? t.contact.formSending : t.contact.formBtn + " " + arrow()) + "</button>" +
               "</form>";
           }
 
@@ -2012,12 +2044,33 @@
           if (!form) return;
           form.addEventListener("submit", function (e) {
             e.preventDefault();
-            if (form.checkValidity()) {
-              state.sent = true;
-              render();
-            } else {
+            if (!form.checkValidity()) {
               form.reportValidity();
+              return;
             }
+            state.contactDraft = {
+              name: form.querySelector('[name="name"]').value,
+              email: form.querySelector('[name="email"]').value,
+              org: form.querySelector('[name="org"]').value,
+              message: form.querySelector('[name="message"]').value
+            };
+            state.contactStatus = "sending";
+            render();
+            fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: new FormData(form)
+            })
+              .then(function (res) { return res.json(); })
+              .then(function (data) {
+                if (data.success) state.contactDraft = { name: "", email: "", org: "", message: "" };
+                state.contactStatus = data.success ? "sent" : "error";
+                render();
+              })
+              .catch(function () {
+                state.contactStatus = "error";
+                render();
+              });
           });
         }
 
@@ -2050,7 +2103,7 @@
 
         window.addEventListener("hashchange", function () {
           state.page = parsePage();
-          state.sent = false;
+          state.contactStatus = "idle";
           state.navOpen = false;
           render();
           window.scrollTo({ top: 0, behavior: "instant" });
