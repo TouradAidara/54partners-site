@@ -8,7 +8,7 @@ export function PageHeader({
   title,
   lead,
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   lead: string
 }) {
@@ -20,7 +20,7 @@ export function PageHeader({
         transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
         className="max-w-[66ch]"
       >
-        <Eyebrow>{eyebrow}</Eyebrow>
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 className="font-serif text-4xl leading-[1] font-semibold tracking-tight sm:text-6xl md:text-7xl">
           {title}
         </h1>

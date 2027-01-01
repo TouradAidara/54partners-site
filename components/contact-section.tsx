@@ -5,21 +5,22 @@ import { Eyebrow } from "@/components/eyebrow"
 import { ContactForm } from "@/components/contact-form"
 import { useLanguage } from "@/lib/i18n/language-context"
 
-export default function ContactPage() {
+export function ContactSection() {
   const { t } = useLanguage()
 
   return (
-    <main>
-      <section className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-16 md:py-28">
+    <section id="contact" className="scroll-mt-20 border-t border-line bg-paper">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-16 md:py-28">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
         >
           <Eyebrow>{t.contact.eyebrow}</Eyebrow>
-          <h1 className="font-serif text-4xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
+          <h2 className="font-serif text-4xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
             {t.contact.title}
-          </h1>
+          </h2>
           <p className="mt-5.5 max-w-[46ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
             {t.contact.lead}
           </p>
@@ -49,7 +50,7 @@ export default function ContactPage() {
         </motion.div>
 
         <ContactForm />
-      </section>
-    </main>
+      </div>
+    </section>
   )
 }

@@ -57,7 +57,7 @@ export function Hero() {
 
         <motion.div initial="hidden" animate="show" custom={0.22} variants={fadeUp} className="mt-10 flex flex-wrap gap-3.5">
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-gold-light to-gold px-7 py-4 text-[14.5px] font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(228,199,119,0.6)] transition-transform hover:-translate-y-0.5"
           >
             {t.hero.cta1}

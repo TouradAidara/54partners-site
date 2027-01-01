@@ -11,6 +11,7 @@ export type Expertise = {
   title: string
   subtitle: string
   promise: string
+  domains: string
   audience: string
   services: ExpertiseService[]
 }
@@ -29,9 +30,9 @@ export type Dictionary = {
   tagline: string
   nav: {
     home: string
-    cabinet: string
     expertise: string
     sectors: string
+    insights: string
     contact: string
     cta: string
   }
@@ -43,8 +44,7 @@ export type Dictionary = {
   }
   home: {
     visionEyebrow: string
-    visionP1: string
-    visionP2: string
+    visionParagraphs: string[]
     expertiseEyebrow: string
     expertiseLead: string
     learnMore: string
@@ -53,14 +53,13 @@ export type Dictionary = {
     approachTitle: string
     closingText: string
   }
-  cabinet: {
-    eyebrow: string
-    title: string
-    p1: string
-    p2: string
-  }
+  domainsLabel: string
   expertisePage: {
     eyebrow: string
+    title: string
+    lead: string
+  }
+  insightsPage: {
     title: string
     lead: string
   }
@@ -101,9 +100,9 @@ export const dictionary: Record<Lang, Dictionary> = {
     tagline: "L’Afrique des affaires, en confiance.",
     nav: {
       home: "Accueil",
-      cabinet: "Cabinet",
       expertise: "Expertises",
       sectors: "Secteurs",
+      insights: "Insights",
       contact: "Contact",
       cta: "Parler à un associé",
     },
@@ -115,10 +114,11 @@ export const dictionary: Record<Lang, Dictionary> = {
     },
     home: {
       visionEyebrow: "Notre vision",
-      visionP1:
-        "54 Partners est née de la rencontre de professionnels animés par la même ambition de connecter le secteur privé aux opportunités du marché africain. Notre conviction\u00A0: le continent dispose d’immenses leviers de création de valeur, et c’est la qualité des transactions qui permet de les concrétiser.",
-      visionP2:
-        "Nous agissons en Operating Partners\u00A0: engagés dans l’opération aux côtés de nos clients, de la première analyse jusqu’au résultat visé.",
+      visionParagraphs: [
+        "54 Partners réunit des professionnels de secteurs divers – droit, fiscalité, finance – autour d’une ambition partagée\u00A0: connecter le secteur privé aux opportunités du marché africain.",
+        "Notre conviction\u00A0: l’Afrique offre d’immenses leviers de création de valeur, mais une opportunité ne devient valeur que si la transaction est bien préparée, bien exécutée et bien protégée.",
+        "C’est pourquoi nous agissons en Operating Partners\u00A0: nous prenons part à l’opération aux côtés de nos clients, de la première analyse jusqu’à sa conclusion.",
+      ],
       expertiseEyebrow: "Nos expertises",
       expertiseLead: "Trois expertises, une même exigence\u00A0: des transactions bien structurées, protégées et menées à terme.",
       learnMore: "En savoir plus",
@@ -127,16 +127,15 @@ export const dictionary: Record<Lang, Dictionary> = {
       approachTitle: "L’approche Operating Partners",
       closingText: "De l’opportunité à la transaction.",
     },
-    cabinet: {
-      eyebrow: "Cabinet",
-      title: "Notre vision",
-      p1: "54 Partners est née de la rencontre de professionnels animés par la même ambition de connecter le secteur privé aux opportunités du marché africain. Notre conviction\u00A0: le continent dispose d’immenses leviers de création de valeur, et c’est la qualité des transactions qui permet de les concrétiser.",
-      p2: "Nous accompagnons les entreprises, les investisseurs et les acheteurs internationaux dans la structuration, la réalisation et la protection de leurs transactions d’affaires. Nous agissons en Operating Partners\u00A0: engagés dans l’opération aux côtés de nos clients, de la première analyse jusqu’au résultat visé.",
-    },
+    domainsLabel: "Domaines\u00A0:",
     expertisePage: {
       eyebrow: "Expertises",
       title: "Nos expertises",
       lead: "Trois expertises, une même exigence\u00A0: des transactions bien structurées, protégées et menées à terme.",
+    },
+    insightsPage: {
+      title: "Insights",
+      lead: "Nos analyses et publications seront bientôt disponibles.",
     },
     contact: {
       eyebrow: "Contact",
@@ -167,42 +166,45 @@ export const dictionary: Record<Lang, Dictionary> = {
     },
     expertises: [
       {
-        id: "investissement",
+        id: "capital-transactions",
         num: "01",
-        title: "Transactions d’investissement",
-        subtitle: "Investment Transactions",
-        promise: "Financer vos entreprises et vos projets.",
+        title: "Capital & Transactions",
+        subtitle: "Capital & Deals",
+        promise: "Financer votre croissance, du premier dossier au closing.",
+        domains: "Levée de fonds, dette, financement de projets, acquisitions et partenariats",
         audience: "Entreprises, porteurs de projets et investisseurs",
         services: [
-          { label: "Préparation à l’investissement", desc: "modèle financier, dossier, mise en conformité." },
-          { label: "Recherche de financement", desc: "fonds propres, dette et financement de projet." },
-          { label: "Acquisitions et partenariats", desc: "vérifications, négociation et closing." },
+          { label: "Préparation à l’investissement\u00A0:", desc: "modèle financier, dossier, mise en conformité." },
+          { label: "Recherche de financement\u00A0:", desc: "fonds propres, dette et financement de projet." },
+          { label: "Acquisitions et partenariats\u00A0:", desc: "vérifications, négociation et closing." },
         ],
       },
       {
-        id: "commerce",
+        id: "trade-supply-chain",
         num: "02",
-        title: "Transactions commerciales",
-        subtitle: "Trade Transactions",
-        promise: "Acheter en Afrique, en toute sécurité.",
+        title: "Trade & Supply Chain",
+        subtitle: "",
+        promise: "Sécuriser vos achats, du fournisseur à la livraison.",
+        domains: "Vérification des fournisseurs, négociation, qualité, logistique et paiement",
         audience: "Acheteurs internationaux, négociants et industriels",
         services: [
-          { label: "Accès aux fournisseurs", desc: "identification et vérification des vendeurs et des produits." },
-          { label: "Négociation", desc: "prix, contrats et garanties." },
-          { label: "Exécution", desc: "contrôle qualité, logistique, documents et sécurisation du paiement." },
+          { label: "Accès aux fournisseurs\u00A0:", desc: "identification et vérification des vendeurs et des produits." },
+          { label: "Négociation\u00A0:", desc: "prix, contrats et garanties." },
+          { label: "Exécution\u00A0:", desc: "contrôle qualité, logistique, documents et sécurisation du paiement." },
         ],
       },
       {
-        id: "contentieux",
+        id: "fiscalite-contentieux",
         num: "03",
-        title: "Transactions & contentieux administratifs",
-        subtitle: "Administrative Settlements & Disputes",
-        promise: "Régler vos différends avec l’administration.",
+        title: "Fiscalité & Contentieux",
+        subtitle: "Tax & Disputes",
+        promise: "Défendre vos intérêts, du contrôle au règlement.",
+        domains: "Fiscalité, douanes et contrôle économique",
         audience: "Entreprises de toutes tailles, importateurs et exportateurs",
         services: [
-          { label: "Contrôles en cours", desc: "assistance face aux services fiscaux, douaniers et du contrôle économique." },
-          { label: "Transaction", desc: "négociation d’un règlement amiable." },
-          { label: "Contentieux administratif", desc: "réclamations et recours." },
+          { label: "Contrôles en cours\u00A0:", desc: "assistance face aux services fiscaux, douaniers et du contrôle économique." },
+          { label: "Transaction\u00A0:", desc: "négociation d’un règlement amiable." },
+          { label: "Contentieux administratif\u00A0:", desc: "réclamations et recours." },
         ],
       },
     ],
@@ -223,9 +225,9 @@ export const dictionary: Record<Lang, Dictionary> = {
     tagline: "Doing business in Africa, with confidence.",
     nav: {
       home: "Home",
-      cabinet: "Firm",
       expertise: "Expertise",
       sectors: "Sectors",
+      insights: "Insights",
       contact: "Contact",
       cta: "Speak to a partner",
     },
@@ -237,10 +239,11 @@ export const dictionary: Record<Lang, Dictionary> = {
     },
     home: {
       visionEyebrow: "Our vision",
-      visionP1:
-        "54 Partners was born from the meeting of professionals driven by the same ambition: connecting the private sector to opportunities across the African market. Our conviction: the continent holds immense levers for value creation, and it is the quality of transactions that makes them real.",
-      visionP2:
-        "We act as Operating Partners: engaged in the transaction alongside our clients, from the first analysis through to the intended outcome.",
+      visionParagraphs: [
+        "54 Partners brings together professionals from diverse fields – law, tax and finance – around a shared ambition: connecting the private sector to opportunities in the African market.",
+        "Our conviction: Africa offers immense levers for value creation, but an opportunity only becomes value if the transaction is well prepared, well executed and well protected.",
+        "That is why we act as Operating Partners: we take part in the transaction alongside our clients, from the first analysis through to its conclusion.",
+      ],
       expertiseEyebrow: "Our expertise",
       expertiseLead: "Three areas of expertise, one standard: transactions that are well structured, protected and completed.",
       learnMore: "Learn more",
@@ -249,16 +252,15 @@ export const dictionary: Record<Lang, Dictionary> = {
       approachTitle: "The Operating Partners approach",
       closingText: "From opportunity to transaction.",
     },
-    cabinet: {
-      eyebrow: "Firm",
-      title: "Our vision",
-      p1: "54 Partners was born from the meeting of professionals driven by the same ambition: connecting the private sector to opportunities across the African market. Our conviction: the continent holds immense levers for value creation, and it is the quality of transactions that makes them real.",
-      p2: "We support businesses, investors and international buyers in structuring, executing and protecting their business transactions. We act as Operating Partners: engaged in the transaction alongside our clients, from the first analysis through to the intended outcome.",
-    },
+    domainsLabel: "Areas:",
     expertisePage: {
       eyebrow: "Expertise",
       title: "Our expertise",
       lead: "Three areas of expertise, one standard: transactions that are well structured, protected and completed.",
+    },
+    insightsPage: {
+      title: "Insights",
+      lead: "Our insights and publications are coming soon.",
     },
     contact: {
       eyebrow: "Contact",
@@ -289,42 +291,45 @@ export const dictionary: Record<Lang, Dictionary> = {
     },
     expertises: [
       {
-        id: "investissement",
+        id: "capital-transactions",
         num: "01",
-        title: "Investment Transactions",
+        title: "Capital & Deals",
         subtitle: "",
-        promise: "Financing your companies and projects.",
+        promise: "Financing your growth, from first file to closing.",
+        domains: "Fundraising, debt, project finance, acquisitions and partnerships",
         audience: "Businesses, project sponsors and investors",
         services: [
-          { label: "Investment readiness", desc: "financial model, information memorandum, compliance." },
-          { label: "Fundraising", desc: "equity, debt and project financing." },
-          { label: "Acquisitions & partnerships", desc: "due diligence, negotiation and closing." },
+          { label: "Investment readiness:", desc: "financial model, information memorandum, compliance." },
+          { label: "Fundraising:", desc: "equity, debt and project financing." },
+          { label: "Acquisitions & partnerships:", desc: "due diligence, negotiation and closing." },
         ],
       },
       {
-        id: "commerce",
+        id: "trade-supply-chain",
         num: "02",
-        title: "Trade Transactions",
+        title: "Trade & Supply Chain",
         subtitle: "",
-        promise: "Buying from Africa, securely.",
+        promise: "Securing your purchases, from supplier to delivery.",
+        domains: "Supplier verification, negotiation, quality, logistics and payment",
         audience: "International buyers, traders and manufacturers",
         services: [
-          { label: "Supplier access", desc: "identification and verification of sellers and products." },
-          { label: "Negotiation", desc: "price, contracts and guarantees." },
-          { label: "Execution", desc: "quality control, logistics, documentation and payment security." },
+          { label: "Supplier access:", desc: "identification and verification of sellers and products." },
+          { label: "Negotiation:", desc: "price, contracts and guarantees." },
+          { label: "Execution:", desc: "quality control, logistics, documentation and payment security." },
         ],
       },
       {
-        id: "contentieux",
+        id: "fiscalite-contentieux",
         num: "03",
-        title: "Administrative Settlements & Disputes",
+        title: "Tax & Disputes",
         subtitle: "",
-        promise: "Resolving your disputes with public authorities.",
+        promise: "Defending your interests, from audit to settlement.",
+        domains: "Tax, customs and economic control",
         audience: "Businesses of all sizes, importers and exporters",
         services: [
-          { label: "Ongoing audits", desc: "assistance before tax, customs and economic control authorities." },
-          { label: "Settlement", desc: "negotiating an amicable settlement." },
-          { label: "Administrative litigation", desc: "claims and appeals." },
+          { label: "Ongoing audits:", desc: "assistance before tax, customs and economic control authorities." },
+          { label: "Settlement:", desc: "negotiating an amicable settlement." },
+          { label: "Administrative litigation:", desc: "claims and appeals." },
         ],
       },
     ],

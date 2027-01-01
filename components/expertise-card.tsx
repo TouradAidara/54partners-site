@@ -5,7 +5,15 @@ import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import type { Expertise } from "@/lib/i18n/dictionary"
 
-export function ExpertiseCard({ expertise, ctaLabel }: { expertise: Expertise; ctaLabel: string }) {
+export function ExpertiseCard({
+  expertise,
+  ctaLabel,
+  domainsLabel,
+}: {
+  expertise: Expertise
+  ctaLabel: string
+  domainsLabel: string
+}) {
   return (
     <motion.div
       id={expertise.id}
@@ -26,6 +34,9 @@ export function ExpertiseCard({ expertise, ctaLabel }: { expertise: Expertise; c
           <p className="mt-1 font-serif text-base italic text-gold-dark sm:text-lg">{expertise.subtitle}</p>
         )}
         <p className="mt-4 text-[15px] leading-relaxed font-medium text-ink">{expertise.promise}</p>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-ink">{domainsLabel}</span> {expertise.domains}
+        </p>
         <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{expertise.audience}</p>
       </div>
 
@@ -43,7 +54,7 @@ export function ExpertiseCard({ expertise, ctaLabel }: { expertise: Expertise; c
         </div>
 
         <Link
-          href="/contact"
+          href="/#contact"
           className="mt-6 inline-flex w-fit items-center gap-2 self-center text-xs font-semibold tracking-[0.14em] text-gold-dark uppercase transition-all hover:gap-3 md:self-end"
         >
           {ctaLabel}

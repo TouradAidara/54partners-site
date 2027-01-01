@@ -5,7 +5,15 @@ import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import type { Expertise } from "@/lib/i18n/dictionary"
 
-export function ExpertiseHomeCard({ expertise, learnMore }: { expertise: Expertise; learnMore: string }) {
+export function ExpertiseHomeCard({
+  expertise,
+  learnMore,
+  domainsLabel,
+}: {
+  expertise: Expertise
+  learnMore: string
+  domainsLabel: string
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 22 }}
@@ -22,7 +30,10 @@ export function ExpertiseHomeCard({ expertise, learnMore }: { expertise: Experti
           {expertise.num}
         </span>
         <h3 className="mt-5 font-serif text-xl leading-snug font-semibold text-ink sm:text-2xl">{expertise.title}</h3>
-        <p className="mt-3 mb-5 flex-1 text-[14.5px] leading-relaxed text-muted-foreground">{expertise.promise}</p>
+        <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{expertise.promise}</p>
+        <p className="mt-3 mb-5 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-ink">{domainsLabel}</span> {expertise.domains}
+        </p>
         <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-gold-dark uppercase">
           {learnMore}
           <ArrowRight className="size-4" />

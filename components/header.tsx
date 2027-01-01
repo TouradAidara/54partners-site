@@ -16,10 +16,10 @@ export function Header() {
 
   const navItems = [
     { href: "/", label: t.nav.home },
-    { href: "/cabinet", label: t.nav.cabinet },
     { href: "/expertise", label: t.nav.expertise },
     { href: "/#secteurs", label: t.nav.sectors },
-    { href: "/contact", label: t.nav.contact },
+    { href: "/insights", label: t.nav.insights },
+    { href: "/#contact", label: t.nav.contact },
   ]
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href))
@@ -32,7 +32,7 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-4 sm:gap-6">
-          <div className="hidden items-center gap-6 md:flex lg:gap-8">
+          <div className="hidden items-center gap-6 lg:flex lg:gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -59,8 +59,8 @@ export function Header() {
           </button>
 
           <Link
-            href="/contact"
-            className="hidden items-center rounded-full bg-ink px-5 py-2.5 text-[13px] font-semibold text-paper transition-colors hover:bg-gold sm:inline-flex"
+            href="/#contact"
+            className="hidden items-center rounded-full bg-ink px-5 py-2.5 text-[13px] font-semibold whitespace-nowrap text-paper transition-colors hover:bg-gold sm:inline-flex"
           >
             {t.nav.cta}
           </Link>
@@ -69,7 +69,7 @@ export function Header() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Menu"
-            className="flex size-9 items-center justify-center rounded-full border border-line md:hidden"
+            className="flex size-9 items-center justify-center rounded-full border border-line lg:hidden"
           >
             <Menu className="size-4" />
           </button>
@@ -103,7 +103,7 @@ export function Header() {
               <span>{lang === "fr" ? "EN" : "FR"}</span>
             </button>
             <Link
-              href="/contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="mt-3 inline-flex w-fit items-center rounded-full bg-ink px-5 py-2.5 text-[13px] font-semibold text-paper"
             >

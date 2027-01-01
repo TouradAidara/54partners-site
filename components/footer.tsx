@@ -30,16 +30,16 @@ export function Footer() {
               <Link href="/" className="text-sm text-paper/80 hover:text-gold-light">
                 {t.nav.home}
               </Link>
-              <Link href="/cabinet" className="text-sm text-paper/80 hover:text-gold-light">
-                {t.nav.cabinet}
-              </Link>
               <Link href="/expertise" className="text-sm text-paper/80 hover:text-gold-light">
                 {t.nav.expertise}
               </Link>
               <Link href="/#secteurs" className="text-sm text-paper/80 hover:text-gold-light">
                 {t.nav.sectors}
               </Link>
-              <Link href="/contact" className="text-sm text-paper/80 hover:text-gold-light">
+              <Link href="/insights" className="text-sm text-paper/80 hover:text-gold-light">
+                {t.nav.insights}
+              </Link>
+              <Link href="/#contact" className="text-sm text-paper/80 hover:text-gold-light">
                 {t.nav.contact}
               </Link>
             </div>

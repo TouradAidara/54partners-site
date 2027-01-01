@@ -10,6 +10,16 @@ const nextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/cabinet",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        destination: "/#contact",
+        permanent: true,
+      },
     ]
   },
 }

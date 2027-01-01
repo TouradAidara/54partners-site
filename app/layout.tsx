@@ -23,11 +23,11 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "54 Partners | Partenaire de confiance du secteur privé en Afrique",
   description:
-    "Cabinet fondé à Dakar. 54 Partners structure, réalise et protège vos transactions en Afrique\u00A0: investissement, commerce et contentieux administratifs.",
+    "Cabinet fondé à Dakar. 54 Partners structure, réalise et protège vos transactions en Afrique\u00A0: capital, trade, supply chain, fiscalité et contentieux.",
   openGraph: {
     title: "54 Partners | Partenaire de confiance du secteur privé en Afrique",
     description:
-      "Cabinet fondé à Dakar. 54 Partners structure, réalise et protège vos transactions en Afrique\u00A0: investissement, commerce et contentieux administratifs.",
+      "Cabinet fondé à Dakar. 54 Partners structure, réalise et protège vos transactions en Afrique\u00A0: capital, trade, supply chain, fiscalité et contentieux.",
     type: "website",
   },
   icons: {
