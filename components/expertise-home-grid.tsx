@@ -23,9 +23,14 @@ export function ExpertiseHomeGrid() {
         </h2>
       </motion.div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {t.expertises.map((expertise) => (
-          <ExpertiseHomeCard key={expertise.id} expertise={expertise} learnMore={t.home.learnMore} />
+          <ExpertiseHomeCard
+            key={expertise.id}
+            expertise={expertise}
+            learnMore={t.home.learnMore}
+            domainsLabel={t.domainsLabel}
+          />
         ))}
       </div>
     </section>

@@ -17,10 +17,20 @@ export function VisionBand() {
         className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20"
       >
         <Eyebrow>{t.home.visionEyebrow}</Eyebrow>
-        <p className="font-serif text-2xl leading-[1.28] font-medium tracking-tight text-ink text-balance sm:text-4xl">
-          {t.home.visionP1}
-        </p>
-        <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{t.home.visionP2}</p>
+        {t.home.visionParagraphs.map((paragraph, i) =>
+          i === 0 ? (
+            <p
+              key={i}
+              className="font-serif text-2xl leading-[1.28] font-medium tracking-tight text-ink text-balance sm:text-4xl"
+            >
+              {paragraph}
+            </p>
+          ) : (
+            <p key={i} className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {paragraph}
+            </p>
+          ),
+        )}
       </motion.div>
     </section>
   )
