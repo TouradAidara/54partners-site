@@ -35,36 +35,27 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-16 sm:px-8 sm:pt-32 md:pb-24 lg:pt-36">
-        <motion.div initial="hidden" animate="show" custom={0} variants={fadeUp} className="mb-7 flex items-center gap-3.5">
-          <span className="h-px w-10 bg-gold-light" aria-hidden="true" />
-          <span className="text-[12.5px] font-semibold tracking-[0.24em] text-gold-light uppercase">{t.hero.kicker}</span>
-        </motion.div>
-
         <motion.h1
           initial="hidden"
           animate="show"
-          custom={0.08}
+          custom={0}
           variants={fadeUp}
-          className="max-w-[15ch] font-serif text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl md:text-8xl"
+          className="max-w-[20ch] font-serif text-5xl leading-[1.04] font-semibold tracking-tight sm:text-7xl md:text-8xl"
         >
           {t.hero.t1}
-          <br />
-          <em className="bg-gradient-to-r from-[#B4903A] via-[#E7CB74] to-[#C79A34] bg-clip-text text-transparent italic">
-            {t.hero.t2}
-          </em>
         </motion.h1>
 
         <motion.p
           initial="hidden"
           animate="show"
-          custom={0.16}
+          custom={0.12}
           variants={fadeUp}
           className="mt-8 max-w-[60ch] text-base leading-relaxed text-paper/82 sm:text-xl"
         >
           {t.hero.lead}
         </motion.p>
 
-        <motion.div initial="hidden" animate="show" custom={0.24} variants={fadeUp} className="mt-10 flex flex-wrap gap-3.5">
+        <motion.div initial="hidden" animate="show" custom={0.22} variants={fadeUp} className="mt-10 flex flex-wrap gap-3.5">
           <Link
             href="/contact"
             className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-gold-light to-gold px-7 py-4 text-[14.5px] font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(228,199,119,0.6)] transition-transform hover:-translate-y-0.5"
@@ -78,19 +69,6 @@ export function Hero() {
           >
             {t.hero.cta2}
           </Link>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          animate="show"
-          custom={0.34}
-          variants={fadeUp}
-          className="mt-14 flex max-w-[64ch] items-baseline gap-4.5 border-t border-paper/14 pt-6 sm:mt-20"
-        >
-          <span className="bg-gradient-to-r from-gold-light to-gold bg-clip-text font-serif text-4xl leading-none font-bold text-transparent sm:text-6xl">
-            54
-          </span>
-          <p className="text-sm leading-relaxed text-paper/70">{t.hero.note54}</p>
         </motion.div>
       </div>
     </section>

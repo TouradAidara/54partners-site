@@ -21,13 +21,13 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: "54 Partners — Conseil Stratégique, Juridique & Financier",
+  title: "54 Partners | Partenaire de confiance du secteur privé en Afrique",
   description:
-    "54 Partners — cabinet de conseil panafricain combinant stratégie, investissement & mobilisation financière, et conseil juridique & fiscal, au service de la performance et de l'impact en Afrique.",
+    "Cabinet fondé à Dakar. 54 Partners structure, réalise et protège vos transactions en Afrique\u00A0: investissement, commerce et contentieux administratifs.",
   openGraph: {
-    title: "54 Partners — Conseil Stratégique, Juridique & Financier",
+    title: "54 Partners | Partenaire de confiance du secteur privé en Afrique",
     description:
-      "54 Partners — cabinet de conseil panafricain combinant stratégie, investissement & mobilisation financière, et conseil juridique & fiscal, au service de la performance et de l'impact en Afrique.",
+      "Cabinet fondé à Dakar. 54 Partners structure, réalise et protège vos transactions en Afrique\u00A0: investissement, commerce et contentieux administratifs.",
     type: "website",
   },
   icons: {

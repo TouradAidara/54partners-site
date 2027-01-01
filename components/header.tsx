@@ -16,8 +16,9 @@ export function Header() {
 
   const navItems = [
     { href: "/", label: t.nav.home },
+    { href: "/cabinet", label: t.nav.cabinet },
     { href: "/expertise", label: t.nav.expertise },
-    { href: "/clients", label: t.nav.clients },
+    { href: "/#secteurs", label: t.nav.sectors },
     { href: "/contact", label: t.nav.contact },
   ]
 
