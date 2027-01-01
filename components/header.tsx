@@ -19,7 +19,6 @@ export function Header() {
     { href: "/expertise", label: t.nav.expertise },
     { href: "/#secteurs", label: t.nav.sectors },
     { href: "/insights", label: t.nav.insights },
-    { href: "/#contact", label: t.nav.contact },
   ]
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href))
