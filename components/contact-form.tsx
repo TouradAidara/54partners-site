@@ -7,6 +7,7 @@ import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/i18n/language-context"
 import { contactSchema, type ContactInput } from "@/lib/validation/contact-schema"
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -23,12 +24,27 @@ export function ContactForm() {
   })
 
   async function onSubmit(values: ContactInput) {
+    // Honeypot: real visitors never fill this hidden field. Pretend success
+    // so bots don't learn they were filtered out.
+    if (values.company_website) {
+      setStatus("sent")
+      form.reset()
+      return
+    }
+
     setStatus("sending")
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, subject: t.contact.formSubject }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: t.contact.formSubject,
+          name: values.name,
+          email: values.email,
+          org: values.org || "—",
+          message: values.message,
+        }),
       })
       const data = await res.json()
       if (res.ok && data.success) {
